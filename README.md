@@ -1,4 +1,5 @@
 # Clipper — Automated Stream Hype Studio
+![Studio UI](docs/studio.png)
 
 A local web app that automatically detects hype moments in **Twitch**, **YouTube**, and **Kick** streams (both VODs and live broadcasts) and cuts ready-to-share clips (`30s before` and `30s after` each spike).
 
