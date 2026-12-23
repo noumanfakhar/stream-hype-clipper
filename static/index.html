@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clipper — Automated Stream Hype Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <!-- Minimal Left Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3L20 19H16.2L12 10.6L7.8 19H4L12 3Z" fill="#fff" />
+            <circle cx="12" cy="17" r="2.2" fill="#fff" opacity="0.9" />
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name">Clipper</span>
+          <span class="brand-sub">Auto Hype Studio</span>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav">
+        <button class="nav-item active" data-view="studio">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>
+          Studio
+        </button>
+        <button class="nav-item" data-view="live">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4"/><path d="M19.1 4.9a10 10 0 0 1 0 14.2"/><path d="M4.9 19.1a10 10 0 0 1 0-14.2"/></svg>
+          Live
+          <span class="nav-badge live hidden" id="badge-live">0</span>
+        </button>
+        <button class="nav-item" data-view="queue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/></svg>
+          Queue
+          <span class="nav-badge hidden" id="badge-queue">0</span>
+        </button>
+        <button class="nav-item" data-view="library">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M10 9.5l5 2.5-5 2.5v-5z"/></svg>
+          Library
+          <span class="nav-badge hidden" id="badge-lib">0</span>
+        </button>
+        <button class="nav-item" data-view="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sys-status" id="sys-status">
+          <span class="dot" id="sys-dot"></span>
+          <span id="sys-text">Ready</span>
+        </div>
+        <button class="theme-btn" id="theme-toggle" type="button">
+          <span id="theme-label">Light mode</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4l1.4-1.4"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main">
+      <!-- STUDIO VIEW -->
+      <section class="view" id="view-studio">
+        <div class="view-head">
+          <div>
+            <h1 class="view-title">Auto-clip chat hype</h1>
+            <p class="view-desc">Paste a Twitch, YouTube, or Kick stream VOD. Hype moments are detected and clipped 30s before &amp; after.</p>
+          </div>
+          <div class="seg" id="batch-toggle">
+            <button type="button" class="active" data-batch="single">Single</button>
+            <button type="button" data-batch="batch">Batch</button>
+          </div>
+        </div>
+
+        <div class="composer">
+          <div class="composer-top">
+            <div class="composer-input-wrap">
+              <input id="vod-url" class="composer-input" type="text" placeholder="Paste Twitch, YouTube, or Kick VOD URL..." autocomplete="off" />
+              <textarea id="vod-batch" class="composer-input hidden" rows="3" placeholder="Paste multiple VOD URLs (one per line) to queue automatically..."></textarea>
+              <span class="plat-chip hidden" id="url-plat"></span>
+            </div>
+            <button class="btn btn-primary" id="btn-go" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <span id="btn-go-label">Analyze &amp; Clip</span>
+            </button>
+          </div>
+
+          <div class="composer-actions">
+            <div class="pill-row">
+              <!-- Resolution 720p / 1080p -->
+              <div class="seg" id="res-seg" title="Output resolution">
+                <button type="button" data-res="720">720p</button>
+                <button type="button" data-res="1080" class="active">1080p</button>
+              </div>
+
+              <!-- Bitrate (default 15 Mbps, little less & more) -->
+              <div class="control-wrap">
+                <div class="br-stepper" title="Video bitrate (default 15 Mbps)">
+                  <button type="button" id="br-minus" aria-label="Lower bitrate">−</button>
+                  <button type="button" class="br-val" id="br-trigger">15 Mbps</button>
+                  <button type="button" id="br-plus" aria-label="Higher bitrate">+</button>
+                </div>
+                <div class="popover hidden" id="br-pop">
+                  <div class="popover-title">Target Bitrate</div>
+                  <div class="preset-grid" id="br-presets"></div>
+                  <div class="pop-field">
+                    <span>Custom (Mbps)</span>
+                    <input type="number" id="br-custom" min="2" max="50" step="0.5" value="15" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Window (-30s / +30s) -->
+              <div class="control-wrap">
+                <button type="button" class="chip-btn" id="win-trigger">
+                  <span class="mono" id="win-label">−30s / +30s</span>
+                </button>
+                <div class="popover hidden" id="win-pop">
+                  <div class="popover-title">Clip Window</div>
+                  <div class="pop-field">
+                    <span>Before hype (s)</span>
+                    <input type="number" id="opt-before" min="5" max="180" value="30" />
+                  </div>
+                  <div class="pop-field">
+                    <span>After hype (s)</span>
+                    <input type="number" id="opt-after" min="5" max="180" value="30" />
+                  </div>
+                  <div class="pop-field">
+                    <span>Max clips</span>
+                    <input type="number" id="opt-top" min="1" max="50" value="10" />
+                  </div>
+                  <div class="pop-field">
+                    <span>Sensitivity</span>
+                    <input type="number" id="opt-sens" min="0.5" max="6" step="0.25" value="2" />
+                  </div>
+                  <div class="pop-field">
+                    <span>Chat lag (s)</span>
+                    <input type="number" id="opt-lag" min="0" max="20" step="0.5" value="4" />
+                  </div>
+                  <div class="pop-field">
+                    <span>Min msgs / spike</span>
+                    <input type="number" id="opt-minm" min="1" max="100" value="4" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Detection Mode -->
+              <div class="seg" id="mode-seg" title="Hype detection source">
+                <button type="button" data-mode="chat" class="active">Chat</button>
+                <button type="button" data-mode="hybrid">Hybrid</button>
+                <button type="button" data-mode="audio">Audio</button>
+              </div>
+
+              <!-- Sliders Toggle -->
+              <button type="button" class="chip-btn active" id="tune-toggle" title="Adjust message & hype sliders">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="11" cy="18" r="2" fill="currentColor"/></svg>
+                <span class="mono" id="tune-summary">Sliders</span>
+              </button>
+            </div>
+
+            <div class="switch-wrap" id="auto-clip-wrap" title="Automatically encode every detected hype moment">
+              <div class="switch on" id="auto-clip-sw"></div>
+              <span>Auto-clip</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inline Hype & Message Sliders (great for small streamers) -->
+        <div class="tune-panel" id="tune-panel">
+          <div class="tune-head">
+            <div class="tune-title">
+              <span>Hype &amp; Chat Tuning</span>
+              <span class="tag ok hidden" id="live-tune-badge">Live preview</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <span class="subtle" style="font-size:11.5px">Stream size:</span>
+              <div class="seg" id="size-presets">
+                <button type="button" data-preset="small">Small</button>
+                <button type="button" data-preset="medium">Medium</button>
+                <button type="button" data-preset="large">Large</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tune-grid">
+            <div class="slider-field">
+              <div class="slider-top">
+                <label for="sl-minm">Min messages</label>
+                <span class="slider-val" id="val-minm">4 msgs</span>
+              </div>
+              <input type="range" id="sl-minm" min="1" max="20" step="1" value="4" />
+              <div class="slider-ends"><span>1 (tiny chat)</span><span>20 (busy chat)</span></div>
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-top">
+                <label for="sl-sens">Hype threshold</label>
+                <span class="slider-val" id="val-sens">2.0z</span>
+              </div>
+              <input type="range" id="sl-sens" min="0.4" max="4.5" step="0.1" value="2" />
+              <div class="slider-ends"><span>More clips</span><span>Huge spikes only</span></div>
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-top">
+                <label for="sl-boost">Hype word boost</label>
+                <span class="slider-val" id="val-boost">1.5×</span>
+              </div>
+              <input type="range" id="sl-boost" min="0" max="4" step="0.25" value="1.5" />
+              <div class="slider-ends"><span>Ignore words</span><span>Strong boost</span></div>
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-top">
+                <label for="sl-bin">Burst window</label>
+                <span class="slider-val" id="val-bin">5s</span>
+              </div>
+              <input type="range" id="sl-bin" min="5" max="30" step="5" value="5" />
+              <div class="slider-ends"><span>5s (fast chat)</span><span>30s (slow chat)</span></div>
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-top">
+                <label for="sl-top">Clips per VOD</label>
+                <span class="slider-val" id="val-top">10</span>
+              </div>
+              <input type="range" id="sl-top" min="1" max="30" step="1" value="10" />
+              <div class="slider-ends"><span>1 clip</span><span>30 clips</span></div>
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-top">
+                <label for="sl-lag">Chat lag offset</label>
+                <span class="slider-val" id="val-lag">4s</span>
+              </div>
+              <input type="range" id="sl-lag" min="0" max="15" step="0.5" value="4" />
+              <div class="slider-ends"><span>0s</span><span>15s earlier</span></div>
+            </div>
+          </div>
+
+          <div class="tune-foot">
+            <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+              <div class="switch-wrap" id="hype-only-wrap" style="padding:0" title="Only count messages containing hype words, emotes, or emojis">
+                <div class="switch" id="hype-only-sw"></div>
+                <span>Hype words only <span class="subtle">(ignores "hi")</span></span>
+              </div>
+              <div class="switch-wrap" id="fill-clips-wrap" style="padding:0" title="When a quiet stream has fewer spikes than your target, pick the next-best moments so you still get multiple clips">
+                <div class="switch on" id="fill-clips-sw"></div>
+                <span>Fill up to target <span class="subtle">(always multi-clip)</span></span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-sm btn-ghost" id="btn-save-tune">Save as default</button>
+          </div>
+        </div>
+
+        <div id="studio-alert"></div>
+        <div id="studio-pipeline" class="hidden"></div>
+
+        <!-- Results Container -->
+        <div id="studio-results" class="hidden">
+          <div class="card timeline-card">
+            <div class="timeline-head">
+              <div class="timeline-meta">
+                <span class="plat-chip" id="res-plat"></span>
+                <span class="timeline-title" id="res-title"></span>
+              </div>
+              <span class="muted mono" style="font-size:12px" id="res-stats"></span>
+            </div>
+            <div class="tl-wrap" id="tl-wrap">
+              <svg id="tl-svg" class="tl-svg" viewBox="0 0 1000 112" preserveAspectRatio="none"></svg>
+              <div id="tl-tip" class="tl-tooltip hidden"></div>
+            </div>
+          </div>
+
+          <div class="moments-head">
+            <h3 id="moments-count">Hype Moments</h3>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <input type="text" id="add-ts-input" class="search-input mono" style="min-width:110px;width:118px;padding:5px 8px;font-size:12px" placeholder="Add 12:30" title="Type mm:ss or hh:mm:ss to add another clip from this VOD" />
+              <button class="btn btn-sm" id="btn-add-ts" type="button">+ Add clip</button>
+              <span class="subtle mono" style="font-size:11.5px" id="clip-spec-hint"></span>
+              <button class="btn btn-sm btn-primary" id="btn-clip-all" type="button">Clip all</button>
+            </div>
+          </div>
+          <div class="subtle" style="font-size:11.5px;margin:-4px 0 10px">Tip: click anywhere on the timeline above to add another custom clip moment from this VOD.</div>
+          <div id="moments-list"></div>
+        </div>
+
+        <!-- Empty State -->
+        <div id="studio-empty" class="empty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>
+          <div><strong>Ready to automate your highlights</strong></div>
+          <p>Drop a Twitch, YouTube, or Kick VOD link above — or switch to <b>Live</b> to auto-clip streams in real time.</p>
+          <div class="quick-hints">
+            <span class="tag">720p / 1080p</span>
+            <span class="tag">Default 15 Mbps</span>
+            <span class="tag">30s before · 30s after</span>
+            <span class="tag">Twitch · YouTube · Kick</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- LIVE MONITOR VIEW -->
+      <section class="view hidden" id="view-live">
+        <div class="view-head">
+          <div>
+            <h1 class="view-title">Live stream monitor</h1>
+            <p class="view-desc">Watch live Twitch, Kick, or YouTube streams. Keeps a rolling buffer and auto-clips 30s before &amp; after chat hypes.</p>
+          </div>
+        </div>
+
+        <div class="composer">
+          <div class="composer-top">
+            <div class="composer-input-wrap">
+              <input id="live-url" class="composer-input" type="text" placeholder="Paste live channel or stream URL (twitch.tv/name, kick.com/name, youtube.com/live/...)..." autocomplete="off" />
+              <span class="plat-chip hidden" id="live-plat"></span>
+            </div>
+            <button class="btn btn-primary" id="btn-live-start" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4"/></svg>
+              Start watching
+            </button>
+          </div>
+          <div class="composer-actions">
+            <div class="pill-row">
+              <span class="subtle" style="font-size:12px">Uses your current Studio / Settings profile:</span>
+              <span class="tag mono" id="live-spec-tag">1080p · 15 Mbps · −30s/+30s</span>
+            </div>
+            <span class="subtle" style="font-size:11.5px">Twitch IRC · Kick Pusher · YouTube Live Chat</span>
+          </div>
+        </div>
+
+        <div id="live-alert"></div>
+        <div id="live-list"></div>
+        <div id="live-empty" class="empty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4"/></svg>
+          <div><strong>No live monitors active</strong></div>
+          <p>Start watching a live channel to capture chat hype spikes automatically.</p>
+        </div>
+      </section>
+
+      <!-- QUEUE VIEW -->
+      <section class="view hidden" id="view-queue">
+        <div class="view-head">
+          <div>
+            <h1 class="view-title">Automation queue</h1>
+            <p class="view-desc">Recent VOD analyses and batch jobs. Click any job to inspect its hype timeline and clips.</p>
+          </div>
+          <button class="btn btn-sm" id="btn-refresh-queue" type="button">Refresh</button>
+        </div>
+        <div id="queue-list"></div>
+        <div id="queue-empty" class="empty hidden">
+          <div><strong>Queue is empty</strong></div>
+          <p>Jobs you start from Studio or Batch mode appear here.</p>
+        </div>
+      </section>
+
+      <!-- LIBRARY VIEW -->
+      <section class="view hidden" id="view-library">
+        <div class="view-head">
+          <div>
+            <h1 class="view-title">Clip library</h1>
+            <p class="view-desc">All rendered highlights saved in your local <code>clips/</code> folder.</p>
+          </div>
+        </div>
+        <div class="lib-toolbar">
+          <div class="seg" id="lib-filter">
+            <button type="button" data-plat="" class="active">All</button>
+            <button type="button" data-plat="twitch">Twitch</button>
+            <button type="button" data-plat="youtube">YouTube</button>
+            <button type="button" data-plat="kick">Kick</button>
+          </div>
+          <input type="text" id="lib-search" class="search-input" placeholder="Search clips or keywords..." />
+        </div>
+        <div id="clip-grid" class="clip-grid"></div>
+        <div id="lib-empty" class="empty hidden">
+          <div><strong>No clips yet</strong></div>
+          <p>Analyze a VOD or watch a live stream to build your library.</p>
+        </div>
+      </section>
+
+      <!-- SETTINGS VIEW -->
+      <section class="view hidden" id="view-settings">
+        <div class="view-head">
+          <div>
+            <h1 class="view-title">Settings</h1>
+            <p class="view-desc">Defaults applied to new VOD analyses, batch runs, and live stream monitors.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" id="btn-save-settings" type="button">Save defaults</button>
+        </div>
+
+        <div class="settings-grid">
+          <div class="card">
+            <div class="setting-row">
+              <div class="setting-label">
+                <strong>Default resolution</strong>
+                <span>Choose between 720p (faster) and 1080p (crisp Full HD).</span>
+              </div>
+              <div class="seg" id="set-res">
+                <button type="button" data-res="720">720p</button>
+                <button type="button" data-res="1080" class="active">1080p</button>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <strong>Default video bitrate</strong>
+                <span>Default is 15 Mbps. Step lower for smaller files or higher for sharper motion.</span>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+                <div class="range-wrap">
+                  <input type="range" id="set-br-range" min="4" max="30" step="1" value="15" />
+                  <span class="mono" style="min-width:68px;text-align:right;font-weight:600" id="set-br-val">15 Mbps</span>
+                </div>
+                <div class="preset-grid" id="set-br-presets" style="grid-template-columns:repeat(7,1fr);margin:0"></div>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <strong>Clip window (before / after hype)</strong>
+                <span>Seconds captured before and after each detected spike.</span>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center">
+                <input type="number" class="field-num" id="set-before" min="5" max="180" value="30" />
+                <span class="subtle">s /</span>
+                <input type="number" class="field-num" id="set-after" min="5" max="180" value="30" />
+                <span class="subtle">s</span>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <strong>Auto-clip by default</strong>
+                <span>Automatically render clips as soon as hype spikes are found.</span>
+              </div>
+              <div class="switch-wrap" id="set-autoclip-wrap">
+                <div class="switch on" id="set-autoclip-sw"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="setting-row">
+              <div class="setting-label">
+                <strong>Detection mode</strong>
+                <span>Chat only, Hybrid (chat + audio loudness), or Audio fallback.</span>
+              </div>
+              <div class="seg" id="set-mode">
+                <button type="button" data-mode="chat" class="active">Chat</button>
+                <button type="button" data-mode="hybrid">Hybrid</button>
+                <button type="button" data-mode="audio">Audio</button>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <strong>Sensitivity (z-score threshold)</strong>
+                <span>Lower values catch more moments; higher values keep only huge hypes.</span>
+              </div>
+              <input type="number" class="field-num" id="set-sens" min="0.4" max="6" step="0.1" value="2" />
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <strong>Minimum messages per peak</strong>
+                <span>Set to 1 or 2 for small streamers with quiet chats.</span>
+              </div>
+              <input type="number" class="field-num" id="set-minm" min="1" max="100" value="4" />
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <strong>Hype word boost</strong>
+                <span>Extra weight for words/emotes like clip, w, kekw, omg, 🔥 (0–4×).</span>
+              </div>
+              <div class="range-wrap">
+                <input type="range" id="set-boost-range" min="0" max="4" step="0.25" value="1.5" />
+                <span class="mono" style="min-width:48px;text-align:right;font-weight:600" id="set-boost-val">1.5×</span>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <strong>Burst window (bucket seconds)</strong>
+                <span>Use 10–20s for slower chats so spread-out messages group together.</span>
+              </div>
+              <div class="range-wrap">
+                <input type="range" id="set-bin-range" min="5" max="30" step="5" value="5" />
+                <span class="mono" style="min-width:48px;text-align:right;font-weight:600" id="set-bin-val">5s</span>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <strong>Hype words only</strong>
+                <span>Ignore ordinary chat and only trigger on hype words, emotes, or emojis.</span>
+              </div>
+              <div class="switch-wrap" id="set-hypeonly-wrap">
+                <div class="switch" id="set-hypeonly-sw"></div>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <strong>Chat reaction lag offset (s)</strong>
+                <span>Shifts the clip earlier to match when the action happened.</span>
+              </div>
+              <input type="number" class="field-num" id="set-lag" min="0" max="20" step="0.5" value="4" />
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <strong>Minimum spacing between clips (s)</strong>
+                <span>Avoids overlapping clips around the same hype wave.</span>
+              </div>
+              <input type="number" class="field-num" id="set-sep" min="10" max="600" step="5" value="60" />
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <strong>Max clips per VOD</strong>
+                <span>Upper limit on detected highlights per stream.</span>
+              </div>
+              <input type="number" class="field-num" id="set-top" min="1" max="50" value="10" />
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <strong>Parallel clip encodes</strong>
+                <span>Number of clips rendered concurrently during automation (1–4).</span>
+              </div>
+              <input type="number" class="field-num" id="set-workers" min="1" max="4" value="2" />
+            </div>
+
+            <div class="setting-row" style="flex-direction:column;align-items:stretch;gap:8px">
+              <div class="setting-label">
+                <strong>Custom hype keywords</strong>
+                <span>Comma-separated words or emotes to boost for your favorite streamer or game.</span>
+              </div>
+              <input type="text" class="field-text" id="set-keywords" placeholder="e.g. pentakill, ace, clutch, headshot, w mans" />
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Video Preview Modal -->
+  <div class="modal-backdrop hidden" id="modal">
+    <div class="modal">
+      <div class="modal-head">
+        <div style="min-width:0">
+          <div style="font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="modal-title"></div>
+          <div class="subtle mono" style="font-size:11.5px" id="modal-sub"></div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <a id="modal-dl" class="btn btn-sm" download>Download</a>
+          <button id="modal-close" class="btn btn-sm btn-ghost" type="button">Close</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <video id="modal-video" controls playsinline></video>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toasts"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# Runtime outputs & personal data
+clips/*
+!clips/.gitkeep
+data/*
+!data/.gitkeep
+
+# Temp & editor files
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
